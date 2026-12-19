@@ -1,0 +1,56 @@
+name: odoo-pair
+
+services:
+  db1:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    volumes:
+      - db1-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  odoo1:
+    image: odoo:19
+    depends_on: [db1]
+    ports:
+      - "8069:8069"
+    environment:
+      HOST: db1
+      USER: odoo
+      PASSWORD: odoo
+    volumes:
+      - odoo1-data:/var/lib/odoo
+      - ./addons:/mnt/extra-addons
+    restart: unless-stopped
+
+  db2:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    volumes:
+      - db2-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  odoo2:
+    image: odoo:19
+    depends_on: [db2]
+    ports:
+      - "8070:8069"
+    environment:
+      HOST: db2
+      USER: odoo
+      PASSWORD: odoo
+    volumes:
+      - odoo2-data:/var/lib/odoo
+      - ./odoo2/addons:/mnt/extra-addons
+    restart: unless-stopped
+
+volumes:
+  db1-data:
+  db2-data:
+  odoo1-data:
+  odoo2-data:

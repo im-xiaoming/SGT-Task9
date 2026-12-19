@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_deal_summary_view_list" model="ir.ui.view">
+        <field name="name">crm.lead.deal.summary.list</field>
+        <field name="model">crm.lead</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list string="Summary" create="0" default_order="id desc">
+                <field name="id" string="Deal ID"/>
+                <field name="name" string="Deal Name"/>
+                <field name="company_currency" column_invisible="True"/>
+                <field name="expected_revenue" string="Amount" widget="monetary"
+                       options="{'currency_field': 'company_currency'}"/>
+                <field name="summary_notes" string="Notes"/>
+                <field name="summary_event_name"/>
+                <field name="summary_event_location"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_crm_deal_summary" model="ir.actions.act_window">
+        <field name="name">Summary</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="crm_deal_summary_view_list"/>
+        <field name="search_view_id" ref="crm.view_crm_case_opportunities_filter"/>
+        <field name="domain">[('type', '=', 'opportunity')]</field>
+        <field name="context">{'default_type': 'opportunity'}</field>
+    </record>
+
+    <menuitem id="menu_crm_deal_summary"
+              name="Summary"
+              parent="crm.crm_menu_sales"
+              action="action_crm_deal_summary"
+              sequence="50"/>
+</odoo>

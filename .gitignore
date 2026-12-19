@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Secrets and local settings
+.env
+*.local
+
+# Logs and database backups
+*.log
+*.dump
+*.sql
+
+# Editors
+.idea/
+.vscode/
+.DS_Store
